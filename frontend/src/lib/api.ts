@@ -33,6 +33,8 @@ export interface Tag {
   id: number
   name: string
   kind: string
+  /** Recipes carrying this tag. Only populated by `listTags` (0 on nested tags). */
+  recipe_count: number
 }
 
 export interface Recipe {

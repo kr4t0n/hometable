@@ -69,7 +69,9 @@ object store handle range requests (video seeking) natively.
   bootstrap.
 - `aggregate.py` — pure, DB-free logic that merges several recipes' ingredients into one shopping
   list (group by name+unit, sum numeric quantities with `Fraction`, keep free-text amounts as-is).
-- `routers/` — `recipes.py`, `tags.py` (+ media endpoints under recipes), `meals.py`. Meals covers
+- `routers/` — `recipes.py`, `tags.py` (+ media endpoints under recipes), `meals.py`. `GET /tags`
+  returns each tag with a `recipe_count` and orders **most-used first** (not alphabetically) —
+  see "Tag long tail" under Gotchas. Meals covers
   both the **ephemeral** combined list (`GET /meals/shopping-list?recipe_id=…`) and **saved meal**
   CRUD (`GET/POST /meals`, `GET/PATCH/DELETE /meals/{id}`, `GET /meals/{id}/shopping-list`). The
   compact recipe representation is built by `recipes.list_item_from_recipe`, imported by the meals
@@ -115,6 +117,14 @@ object store handle range requests (video seeking) natively.
   back to `MealRecipe` (avoids a double delete-orphan parent), so removal relies on the
   `meal_recipes.recipe_id` FK `ON DELETE CASCADE`. Postgres enforces this; SQLite does not unless
   asked, so the test fixture (`conftest.py`) turns on `PRAGMA foreign_keys=ON` to match prod.
+- **Tag long tail.** Recipes are tagged with their ingredients, so tags grow roughly linearly with
+  the cookbook — a few dozen recipes yield ~50 tags, most used exactly once. The filter bar
+  (`TagFilter.tsx`) therefore shows only the 10 most-used and folds the rest into a searchable
+  picker. Two things make that work and are easy to break: `GET /tags` must stay ordered by
+  `recipe_count DESC` (an alphabetical list makes "top 10" meaningless), and **selected tags are
+  pinned to the front of the bar** — without that, a tag picked out of the tail would vanish from
+  view while still filtering the grid. The count comes from an **outer** join, so an orphaned tag
+  correctly reports 0 rather than disappearing.
 
 ## CI / CD (GitHub Actions)
 

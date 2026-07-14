@@ -96,3 +96,27 @@ def test_tags_listed_implicitly(client):
     client.post("/api/v1/recipes", json=_sample())
     names = {t["name"] for t in client.get("/api/v1/tags").json()}
     assert {"dinner", "vegetarian"} <= names
+
+
+def test_tags_carry_counts_and_rank_by_use(client):
+    # "dinner" lands on both recipes, "vegetarian" on one — so the listing must
+    # count uses and put the most-used tag first (the UI folds the tail away).
+    client.post("/api/v1/recipes", json=_sample())
+    client.post(
+        "/api/v1/recipes",
+        json={"title": "Steak", "tags": ["dinner"], "ingredients": [{"name": "Beef"}]},
+    )
+
+    tags = client.get("/api/v1/tags").json()
+    counts = {t["name"]: t["recipe_count"] for t in tags}
+    assert counts["dinner"] == 2
+    assert counts["vegetarian"] == 1
+    assert [t["name"] for t in tags][0] == "dinner"
+
+
+def test_orphaned_tag_reports_zero_count(client):
+    rid = client.post("/api/v1/recipes", json=_sample()).json()["id"]
+    client.patch(f"/api/v1/recipes/{rid}", json={"tags": []})
+
+    counts = {t["name"]: t["recipe_count"] for t in client.get("/api/v1/tags").json()}
+    assert counts.get("dinner") == 0

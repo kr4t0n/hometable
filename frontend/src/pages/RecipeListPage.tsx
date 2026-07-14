@@ -6,6 +6,7 @@ import { Link, useNavigate } from 'react-router-dom'
 
 import { RecipeCard } from '@/components/RecipeCard'
 import { RecipeRow } from '@/components/RecipeRow'
+import { TagFilter } from '@/components/TagFilter'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -113,37 +114,12 @@ export function RecipeListPage() {
 
       {/* Toolbar: filters read left-to-right, controls gather on the right. */}
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-1 flex-wrap items-center gap-2">
-          {tagsQuery.data?.map((t) => {
-            const active = selectedTags.includes(t.name)
-            return (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => toggleTag(t.name)}
-                aria-pressed={active}
-                className={cn(
-                  'rounded-full border px-3 py-1 text-sm transition-colors',
-                  active
-                    ? 'border-primary bg-primary text-primary-foreground shadow-sm'
-                    : 'border-border text-muted-foreground hover:border-foreground/30 hover:text-foreground',
-                )}
-              >
-                {t.name}
-              </button>
-            )
-          })}
-          {selectedTags.length > 0 && (
-            <button
-              type="button"
-              onClick={() => setSelectedTags([])}
-              className="inline-flex items-center gap-1 px-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
-            >
-              <X className="size-3.5" />
-              Clear
-            </button>
-          )}
-        </div>
+        <TagFilter
+          tags={tagsQuery.data ?? []}
+          selected={selectedTags}
+          onToggle={toggleTag}
+          onClear={() => setSelectedTags([])}
+        />
         <div className="flex shrink-0 items-center gap-3">
           {data && (
             <span className="num text-sm text-muted-foreground">

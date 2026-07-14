@@ -39,6 +39,9 @@ class TagOut(BaseModel):
     id: int
     name: str
     kind: str
+    # Number of recipes carrying this tag. Only the /tags listing computes it;
+    # tags nested in a recipe payload leave it at 0.
+    recipe_count: int = 0
 
 
 # ── Media ─────────────────────────────────────────────────────────────
