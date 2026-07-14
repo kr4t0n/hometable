@@ -117,6 +117,14 @@ object store handle range requests (video seeking) natively.
   back to `MealRecipe` (avoids a double delete-orphan parent), so removal relies on the
   `meal_recipes.recipe_id` FK `ON DELETE CASCADE`. Postgres enforces this; SQLite does not unless
   asked, so the test fixture (`conftest.py`) turns on `PRAGMA foreign_keys=ON` to match prod.
+- **Scrollbars: never mix the two styling APIs.** `.scroll-slim` (`index.css`, used by the tag and
+  recipe pickers) styles Chromium/WebKit via `::-webkit-scrollbar` and hands Firefox the standard
+  `scrollbar-width`/`scrollbar-color` inside `@supports not selector(::-webkit-scrollbar)`. Adding
+  those standard properties to the base class "for Firefox" looks harmless and silently breaks
+  Chrome: it then **ignores every `::-webkit-scrollbar` rule** and renders a native thin bar with
+  stepper arrows. Each engine must see exactly one of the two APIs. (Note headless Chrome paints no
+  scrollbars at all, so this can't be caught in a headless screenshot — verify headed, e.g. under
+  `xvfb-run`.)
 - **Tag long tail.** Recipes are tagged with their ingredients, so tags grow roughly linearly with
   the cookbook — a few dozen recipes yield ~50 tags, most used exactly once. The filter bar
   (`TagFilter.tsx`) therefore shows only the 10 most-used and folds the rest into a searchable

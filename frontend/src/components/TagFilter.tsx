@@ -114,7 +114,7 @@ export function TagFilter({ tags, selected, onToggle, onClear }: TagFilterProps)
                 />
               </div>
 
-              <div className="mt-2 max-h-72 space-y-0.5 overflow-y-auto">
+              <div className="scroll-slim mt-2 max-h-72 space-y-0.5 overflow-y-auto pr-1">
                 {results.length === 0 && (
                   <p className="px-2 py-6 text-center text-sm text-muted-foreground">
                     No tags match “{query.trim()}”.

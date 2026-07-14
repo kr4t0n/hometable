@@ -78,7 +78,7 @@ export function AddRecipePicker({ recipes, onAdd, disabled }: AddRecipePickerPro
               className="h-10 w-full bg-transparent pl-9 pr-3 text-sm placeholder:text-muted-foreground focus:outline-none"
             />
           </div>
-          <ul role="listbox" aria-label="Recipes" className="max-h-64 overflow-y-auto p-1">
+          <ul role="listbox" aria-label="Recipes" className="scroll-slim max-h-64 overflow-y-auto p-1">
             {filtered.map((r) => (
               <li key={r.id}>
                 <button
