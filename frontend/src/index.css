@@ -90,4 +90,45 @@
     font-feature-settings: 'tnum';
     font-variant-numeric: tabular-nums;
   }
+
+  /* Slim scrollbar for lists inside floating panels (tag picker, recipe picker).
+     The native bar is a heavy light-grey system widget that reads as foreign on
+     these warm surfaces — worst in dark mode, where it lands as a bright slab on
+     a cocoa panel. Colors ride on --muted-foreground so one rule tracks both
+     themes; the thumb stays faint at rest and firms up on hover, since a filter
+     list shouldn't announce its own plumbing.
+
+     Chromium/WebKit is styled through the pseudo-elements below. Do NOT add the
+     standard scrollbar-width/scrollbar-color properties here: in Chrome, setting
+     either one makes it *ignore* ::-webkit-scrollbar wholesale and fall back to a
+     native thin bar complete with stepper arrows. Firefox — which has no
+     pseudo-element support — gets the standard properties from the @supports
+     block instead, so each engine sees exactly one of the two. */
+  .scroll-slim::-webkit-scrollbar {
+    width: 10px;
+  }
+  .scroll-slim::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scroll-slim::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--muted-foreground) / 0.28);
+    border-radius: 9999px;
+    /* A transparent border clipped to the padding box insets the thumb, so it
+       floats as a pill instead of a bar welded to the panel's rounded edge. */
+    border: 3px solid transparent;
+    background-clip: padding-box;
+  }
+  .scroll-slim:hover::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--muted-foreground) / 0.45);
+  }
+  .scroll-slim::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--muted-foreground) / 0.65);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    .scroll-slim {
+      scrollbar-width: thin;
+      scrollbar-color: hsl(var(--muted-foreground) / 0.35) transparent;
+    }
+  }
 }
