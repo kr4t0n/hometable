@@ -72,3 +72,8 @@ serviceAccount:
   name: ""
 
 podAnnotations: {}
+
+# Scheduling for every pod: the backend, the frontend and the migration Job.
+nodeSelector: {}
+tolerations: []
+affinity: {}

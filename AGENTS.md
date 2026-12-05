@@ -158,7 +158,8 @@ Three workflows in `.github/workflows/` (the latter two patterned on the sibling
 `_helpers.tpl`), but `docker-publish` only emits a `:X.Y.Z` image tag on a `vX.Y.Z` **git tag**.
 So a release is two steps that must agree: cut `vX.Y.Z` (builds the images) *and* set Chart.yaml's
 `version`/`appVersion` to `X.Y.Z` (so the published chart points at them). Bumping one without the
-other yields a chart that references a nonexistent image tag.
+other yields a chart that references a nonexistent image tag. A chart-only change (templates or
+values, no new images) bumps `version` alone and leaves `appVersion` on the last released tag.
 
 ## Build phases
 
