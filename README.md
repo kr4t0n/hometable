@@ -160,6 +160,9 @@ don't push.
 1. Bump `version` **and** `appVersion` in `deploy/helm/hometable/Chart.yaml` to `X.Y.Z`.
 2. Tag and push: `git tag vX.Y.Z && git push origin vX.Y.Z`.
 
+A chart-only change (templates or values, no new images) bumps `version` alone; `appVersion` stays on
+the last released tag, so the chart's default images still exist.
+
 The tag builds `kr4t0n/hometable-{backend,frontend}:X.Y.Z`; merging the Chart bump to `main`
 publishes a chart whose default image tag (via `appVersion`) resolves to those exact images. Using
 the published chart:
