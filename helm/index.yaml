@@ -3,7 +3,25 @@ entries:
   hometable:
   - apiVersion: v2
     appVersion: 0.3.2
-    created: "2026-07-15T02:47:40.802345592Z"
+    created: "2026-12-05T16:25:25.8812527Z"
+    description: Self-hosted recipe menu book (FastAPI + React) — connects to EXTERNAL
+      Postgres + MinIO
+    digest: 6b2a788003bc22c9a9d3805a8214dee0fed7239f5784c656bb8bb6702978cf26
+    home: https://github.com/kr4t0n/hometable
+    keywords:
+    - recipes
+    - fastapi
+    - react
+    name: hometable
+    sources:
+    - https://github.com/kr4t0n/hometable
+    type: application
+    urls:
+    - https://kr4t0n.github.io/hometable/helm/hometable-0.3.3.tgz
+    version: 0.3.3
+  - apiVersion: v2
+    appVersion: 0.3.2
+    created: "2026-12-05T16:25:25.880931819Z"
     description: Self-hosted recipe menu book (FastAPI + React) — connects to EXTERNAL
       Postgres + MinIO
     digest: 743d595ea700a631bee749042f0695734230758ec96428dcd3ddaa3dc3fbe0d1
@@ -21,7 +39,7 @@ entries:
     version: 0.3.2
   - apiVersion: v2
     appVersion: 0.3.1
-    created: "2026-07-15T02:47:40.80196257Z"
+    created: "2026-12-05T16:25:25.880630548Z"
     description: Self-hosted recipe menu book (FastAPI + React) — connects to EXTERNAL
       Postgres + MinIO
     digest: 3614fdd9921f0f4a9fe6140ebaeb9f222b5a87a742a8338422aa35478d94db68
@@ -39,7 +57,7 @@ entries:
     version: 0.3.1
   - apiVersion: v2
     appVersion: 0.3.0
-    created: "2026-07-15T02:47:40.801557307Z"
+    created: "2026-12-05T16:25:25.880306884Z"
     description: Self-hosted recipe menu book (FastAPI + React) — connects to EXTERNAL
       Postgres + MinIO
     digest: 20d744b38d40b3ae8a464768c9e495076934c6237815b00ffd88fd40b57e4334
@@ -57,7 +75,7 @@ entries:
     version: 0.3.0
   - apiVersion: v2
     appVersion: 0.2.0
-    created: "2026-07-15T02:47:40.801153387Z"
+    created: "2026-12-05T16:25:25.879939544Z"
     description: Self-hosted recipe menu book (FastAPI + React) — connects to EXTERNAL
       Postgres + MinIO
     digest: 27ed76da7927919e86ffc932a40744cb0890204f1e990f698e13ec7be3e32fb2
@@ -75,7 +93,7 @@ entries:
     version: 0.2.0
   - apiVersion: v2
     appVersion: 0.1.0
-    created: "2026-07-15T02:47:40.800718942Z"
+    created: "2026-12-05T16:25:25.879629139Z"
     description: Self-hosted recipe menu book (FastAPI + React) — connects to EXTERNAL
       Postgres + MinIO
     digest: 5e2aeafa1d1d281c45633576aa397e03c2595361bf54e59e46018faadf514a55
@@ -93,7 +111,7 @@ entries:
     version: 0.1.2
   - apiVersion: v2
     appVersion: 0.1.0
-    created: "2026-07-15T02:47:40.800316645Z"
+    created: "2026-12-05T16:25:25.879285765Z"
     description: Self-hosted recipe menu book (FastAPI + React) — connects to EXTERNAL
       Postgres + MinIO
     digest: a51e87b36adf8cc30de0d6233351e8dd103809f7314ef8e5b04d86c4804c46f5
@@ -111,7 +129,7 @@ entries:
     version: 0.1.1
   - apiVersion: v2
     appVersion: 0.1.0
-    created: "2026-07-15T02:47:40.799908928Z"
+    created: "2026-12-05T16:25:25.878907609Z"
     description: Self-hosted recipe menu book (FastAPI + React) — connects to EXTERNAL
       Postgres + MinIO
     digest: 96f53476e836676c315f499de17cb923803b9d226fc67ee08c4b83ccc5e16ddf
@@ -127,4 +145,4 @@ entries:
     urls:
     - https://kr4t0n.github.io/hometable/helm/hometable-0.1.0.tgz
     version: 0.1.0
-generated: "2026-07-15T02:47:40.799281749Z"
+generated: "2026-12-05T16:25:25.878435782Z"
