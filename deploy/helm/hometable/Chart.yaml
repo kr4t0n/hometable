@@ -2,7 +2,7 @@ apiVersion: v2
 name: hometable
 description: Self-hosted recipe menu book (FastAPI + React) — connects to EXTERNAL Postgres + MinIO
 type: application
-version: 0.3.2
+version: 0.3.3
 appVersion: "0.3.2"
 keywords:
   - recipes
